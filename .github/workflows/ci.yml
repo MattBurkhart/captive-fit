@@ -1,0 +1,86 @@
+# Every pull request runs the research check, the server and page tests, the stand-in guard, type check, lint,
+# format, the build and the built-site tests. Merge only on green. Linux, Node 22.22.2.
+# research:verify checks the files the page's state tables come from (review/research/state/) against their
+# MANIFEST.sha256.
+# The built-site tests run after the build, in the project-installed headless Chromium shell: the readiness page at
+# the site's main address, the six prototype scripts that came with it, the PDF proof (the server's own headless
+# browser making the two-page PDF from the built page), the send route (the real route with the mail stand-in, a
+# PDF read back with pdfjs-dist, and the page's own Send button) and the shutdown.
+# They need the network: the build downloads the browser on each run (npm run build ends with npm run
+# browser:install, as the host's build does) and the page loads its typefaces from Google Fonts. The step after the
+# build adds the browser's system libraries and fonts-dejavu-core, the font railpack.json gives the host for the
+# page's two check-mark characters.
+# Fonts: CI's machine has other fonts too (GNU Unifont among them, which draws a placeholder for unassigned code
+# points). So two built-site tests choose the browser's fonts themselves, through fontconfig: only Liberation, then
+# Liberation and DejaVu. They need both font folders, fail by name if one is missing, and must run here: they are
+# Linux-only and never skip on CI, and nor does the test that reads the browser's environment from /proc. A green
+# run still does not prove the host's image: the PDF proof on the deployment does that.
+# Signals: the built-site tests also start the built server as a process of its own and stop it with real signals,
+# once through `npm start` and once as Railpack starts the host's command, /bin/bash -c "npm start"; both print the
+# processes before the signal. Ubuntu's sh, like Debian's on the host, stays as a process of its own between npm
+# and the script, is killed by the signal and hands nothing on. So the start script begins with `exec`, which makes
+# that shell become the server. The Mac's sh never shows the fault, so this machine is where that is proven.
+# The job's time limit is 30 minutes.
+name: ci
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Toolchain is Node 22.22.2
+        run: |
+          node -e 'const ok = process.version === "v22.22.2"; console.log(process.version, process.arch); process.exit(ok ? 0 : 1)'
+
+      - name: Install (lockfile, exact versions)
+        run: npm ci
+
+      - name: research:verify (the page's state research, review/research/state/, against its MANIFEST.sha256)
+        run: npm run research:verify
+
+      - name: Full test suite (the page's pins, the send route, the server, the headers, the stand-in guard)
+        run: npx vitest run
+
+      - name: Stand-in guard
+        run: NODE_ENV=production npm run guard:check
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Lint and format
+        run: |
+          npm run lint
+          npm run format:check
+
+      - name: Build (page and server)
+        run: npm run build
+
+      - name: Headless browser for the built-site tests (under node_modules, with its system libraries and the mark font)
+        run: |
+          PLAYWRIGHT_BROWSERS_PATH=0 npx playwright-core install --with-deps chromium-headless-shell
+          sudo apt-get install -y --no-install-recommends fonts-dejavu-core
+
+      - name: Built-site tests (the readiness page at / and at any other path, the six prototype scripts, the PDF proof, the send route, the shutdown)
+        run: npm run test:site

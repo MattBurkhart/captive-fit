@@ -1,0 +1,72 @@
+[
+ {
+  "state": "North Dakota",
+  "code": "ND",
+  "finding": "Exclusive state fund. The State's own page: North Dakota law does not allow private insurers to underwrite workers' compensation in North Dakota; Workforce Safety & Insurance (WSI) is the sole provider and regulator.",
+  "self_insurance": "not read",
+  "sources": [
+   {
+    "what": "State of North Dakota, 'Workforce Safety and Insurance FAQ'",
+    "url": "https://www.nd.gov/faq/workforce-safety-and-insurance-faq",
+    "kind": "official state site",
+    "read": "2026-11-12",
+    "how": "opened in Claude in Chrome (nd.gov/node/2686 redirects here); the two sentences read on the page"
+   }
+  ],
+  "statute": "N.D.C.C. title 65, not read (the Legislative Assembly's copy is a PDF)",
+  "grade": "Sourced (official state site)"
+ },
+ {
+  "state": "Ohio",
+  "code": "OH",
+  "finding": "State insurance fund, with self-insurance for employers of sufficient financial ability. R.C. 4123.35(A): every private employer shall pay its premium into the state insurance fund; (B): employers who abide by the administrator's rules and are of sufficient financial ability may be granted the privilege of paying compensation directly.",
+  "self_insurance": "yes, on the administrator's grant (R.C. 4123.35(B))",
+  "sources": [
+   {
+    "what": "Ohio Revised Code \u00a7 4123.35, Ohio Laws (Legislative Service Commission); page shows 'Effective: March 24, 2021'",
+    "url": "https://codes.ohio.gov/ohio-revised-code/section-4123.35",
+    "kind": "statute, official",
+    "read": "2026-11-12",
+    "how": "opened in Claude in Chrome; divisions (A) and (B) read"
+   }
+  ],
+  "statute": "R.C. 4123.35",
+  "grade": "Sourced (statute)",
+  "not_read": "a provision that bars private insurers in so many words; the rest of ch. 4123"
+ },
+ {
+  "state": "Washington",
+  "code": "WA",
+  "finding": "State fund or self-insurance only. RCW 51.14.010: every employer shall secure payment of compensation by (1) insuring with the state fund, or (2) qualifying as a self-insurer.",
+  "self_insurance": "yes (RCW 51.14.010(2))",
+  "sources": [
+   {
+    "what": "RCW 51.14.010, Washington State Legislature [1971 ex.s. c 289 s 26]",
+    "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=51.14.010",
+    "kind": "statute, official",
+    "read": "2026-11-12",
+    "how": "opened in Claude in Chrome; the section read in full"
+   }
+  ],
+  "statute": "RCW 51.14.010",
+  "grade": "Sourced (statute)"
+ },
+ {
+  "state": "Wyoming",
+  "code": "WY",
+  "finding": "Coverage is obtained through the state. The Department's page: for a business in an extra-hazardous industry, workers' compensation coverage through DWS is required before work begins in Wyoming; a business whose coverage is optional may still choose it.",
+  "self_insurance": "not read",
+  "sources": [
+   {
+    "what": "Wyoming Department of Workforce Services, Workers' Compensation, 'Employers'",
+    "url": "https://dws.wyo.gov/dws-division/workers-compensation/employers/",
+    "kind": "regulator page",
+    "read": "2026-11-12",
+    "how": "opened in Claude in Chrome; the site showed a security check that cleared with no interaction"
+   }
+  ],
+  "statute": "W.S. 27-14-101 et seq., not read (the Legislature's copy of title 27 is a single PDF that did not yield its text)",
+  "grade": "Sourced (regulator) for coverage through DWS; that private insurers may not write it is NOT yet read in a primary source",
+  "open": "whether a convenience store or gasoline station is an extra-hazardous industry (W.S. 27-14-108), so whether coverage is required or optional"
+ }
+]

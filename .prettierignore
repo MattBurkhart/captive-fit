@@ -1,0 +1,10 @@
+node_modules/
+dist/
+docs/
+package-lock.json
+.local/
+.claude/settings.local.json
+public/readiness.html
+prototype-tests/
+readiness.sha256
+review/research/state/

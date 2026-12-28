@@ -1,0 +1,41 @@
+{
+  "name": "captive-fit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Captive Fit. One page, the readiness page, a demonstration that works its figures out itself in the browser, and the server route that emails the PDF it makes.",
+  "type": "module",
+  "engines": {
+    "node": "22.22.2"
+  },
+  "scripts": {
+    "dev": "tsx scripts/dev.ts",
+    "build": "node scripts/build_web.ts && tsc -p tsconfig.server.json && npm run browser:install",
+    "browser:install": "PLAYWRIGHT_BROWSERS_PATH=0 playwright-core install chromium-headless-shell",
+    "start": "exec node server/index.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:site": "vitest run --config vitest.site.config.ts",
+    "research:verify": "node scripts/research_verify.ts",
+    "guard:check": "tsx scripts/guard_check.ts"
+  },
+  "dependencies": {
+    "playwright-core": "1.64.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "22.20.5",
+    "eslint": "10.17.0",
+    "eslint-config-prettier": "10.1.8",
+    "jsdom": "30.1.3",
+    "pdfjs-dist": "6.4.299",
+    "prettier": "3.9.10",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.75.0",
+    "vitest": "4.0.18"
+  }
+}
