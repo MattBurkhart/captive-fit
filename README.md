@@ -10,6 +10,12 @@ Captive Fit is a readiness check for a business weighing a captive insurance com
 
 The page with example figures entered.
 
+## The video
+
+[![The walkthrough video: building Captive Fit](https://i.ytimg.com/vi/OrYH4q5kWXE/maxresdefault.jpg)](https://www.youtube.com/watch?v=OrYH4q5kWXE)
+
+An 11-minute walkthrough: how the tool was engineered, then one example from start to finish.
+
 ## What it is, and who it is for
 
 Captive Fit is for an operator who buys general liability, workers' compensation and property coverage from a carrier, and who wants to know whether a captive is worth a serious look.
@@ -24,7 +30,7 @@ As of the release of 27 December 2026, the live site serves the page in this rep
 
 Captive Fit is production software: live since November 2026, released by tag through a staging environment, and tested on every change. It was presented at a captive insurance conference and has been used in executive meetings.
 
-A law firm offers it alongside its outside general counsel service, and its lawyers who work on captives bring it up with clients who are at the first stage of thinking about one. An owner enters a few figures from their own history: what a carrier charges them now, what a typical year of claims pays out and, if they like, what they spend on risk management. The tool answers with illustrative scenarios of how ready they are for a captive: a first financial picture, and a sense of what their own loss history could mean once they insure their own risks.
+A law firm includes it in its conference outreach for its outside general counsel service, and keeps it on hand for clients who are at the first stage of thinking about a captive. An owner enters a few figures from their own history: what a carrier charges them now, what a typical year of claims pays out and, if they like, what they spend on risk management. The tool answers with illustrative scenarios of how ready they are for a captive: a first financial picture, and a sense of what their own loss history could mean once they insure their own risks.
 
 It puts counsel first. The report's next steps are to meet outside general counsel, then to connect with a broker who analyzes three years of loss runs, then to commission a feasibility study.
 
